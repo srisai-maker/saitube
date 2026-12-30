@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaiTube - Watch Videos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="navbar">
+        <h2>▶ SaiTube</h2>
+
+        <form action="/" method="GET" class="search-box">
+            <input type="text" name="search" placeholder="Search videos...">
+            <button type="submit">Search</button>
+        </form>
+    </header>
+
+    <main>
+        <h2>Recommended Videos</h2>
+
+        <div class="video-container">
+            {% for video in videos %}
+            <div class="video-card">
+
+                <a href="{{ url_for('watch', video_id=video.id) }}">
+                    <img src="{{ video.thumbnail }}" alt="{{ video.title }}">
+                </a>
+
+                <h3>{{ video.title }}</h3>
+                <p>{{ video.channel }}</p>
+
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+
+</body>
+</html>
